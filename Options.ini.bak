@@ -1,0 +1,556 @@
+[Rainmeter]
+Update=1000
+AccurateText=1
+Group=FileExplorer
+
+@include=#@#\Includes\Variables.inc
+@include2=#@#\Includes\Measures.inc
+
+BackgroundMode=2
+SolidColor=#BackgroundColor#,#BackgroundTransparency#
+;-----------------------------
+
+[ColumnBorder]
+Y=0
+W=2
+H=([Favorite8PathString:Y] + [Favorite8PathString:H] + 2)
+SolidColor=#BorderColor#
+DynamicVariables=1
+
+[RowBorder]
+X=0
+H=2
+W=150
+SolidColor=#BorderColor#
+DynamicVariables=1
+
+[ColorSquare]
+W=50
+H=50
+X=90
+Y=0r
+
+[TextStyle]
+FontColor=#FontColor#
+StringEffect=Border
+FontFace=#FontFace#
+AntiAlias=1
+DynamicVariables=1
+X=15
+Y=R
+
+;-----------------------------
+
+[MeasureFontSizeEntry]
+Measure=PLUGIN
+Plugin=InputText
+FontColor=0,0,0,255
+FontSize=10
+X=([FontSizeString:X] + [FontSizeString:W])
+Y=[FontSizeString:Y]
+W=50
+H=15
+AntiAlias=1
+UpdateDivider=-1
+Command1=[!WriteKeyValue Variables FontSize """$UserInput$""" "#@#\Includes\Variables.inc"][!RefreshGroup FileExplorer]
+FocusDismiss=1
+DefaultValue=#FontSize#
+
+[MeasureFontFaceEntry]
+Measure=PLUGIN
+Plugin=InputText
+FontColor=0,0,0,255
+FontSize=10
+X=([FontFaceString:X] + [FontFaceString:W])
+Y=[FontFaceString:Y]
+W=50
+H=15
+AntiAlias=1
+UpdateDivider=-1
+Command1=[!WriteKeyValue Variables FontFace """$UserInput$""" "#@#\Includes\Variables.inc"][!RefreshGroup FileExplorer]
+FocusDismiss=1
+DefaultValue=#FontFace#
+
+[MeasureBackGroundTransparencyEntry]
+Measure=PLUGIN
+Plugin=InputText
+FontColor=0,0,0,255
+FontSize=10
+X=([BackgroundTransparencyString:X] + [BackgroundTransparencyString:W])
+Y=[BackgroundTransparencyString:Y]
+W=50
+H=15
+AntiAlias=1
+UpdateDivider=-1
+Command1=[!WriteKeyValue Variables BackgroundTransparency """$UserInput$""" "#@#\Includes\Variables.inc"][!RefreshGroup FileExplorer]
+FocusDismiss=1
+DefaultValue=#BackgroundTransparency#
+
+[MeasureLaunchSizeEntry]
+Measure=PLUGIN
+Plugin=InputText
+FontColor=0,0,0,255
+FontSize=10
+X=([LaunchSizeString:X] + [LaunchSizeString:W])
+Y=[LaunchSizeString:Y]
+W=50
+H=15
+AntiAlias=1
+UpdateDivider=-1
+Command1=[!WriteKeyValue Variables LaunchSize """$UserInput$""" "#@#\Includes\Variables.inc"][!Refresh "RainExplorer\Launcher"][!Refresh]
+FocusDismiss=1
+DefaultValue=#LaunchSize#
+
+[MeasureLaunchCountEntry]
+Measure=PLUGIN
+Plugin=InputText
+FontColor=0,0,0,255
+FontSize=10
+X=([LaunchCountString:X] + [LaunchCountString:W])
+Y=[LaunchCountString:Y]
+W=50
+H=15
+AntiAlias=1
+UpdateDivider=-1
+Command1=[!WriteKeyValue Variables LaunchCount """$UserInput$""" "#@#\Includes\Variables.inc"][!Refresh "RainExplorer\Launcher"][!Refresh]
+FocusDismiss=1
+DefaultValue=#LaunchCount#
+
+[MeasureFavoriteEntry]
+Measure=PLUGIN
+Plugin=InputText
+FontColor=0,0,0,255
+FontSize=10
+X=[FavoriteString:X]
+Y=([FavoriteString:Y] + [FavoriteString:H] - 3)
+W=135
+H=15
+AntiAlias=1
+UpdateDivider=-1
+FocusDismiss=1
+Command1=[!WriteKeyValue Variables Favorite1 """$UserInput$""" "#@#\Includes\Variables.inc"][!RefreshGroup FileExplorer]
+Command2=[!WriteKeyValue Variables Favorite1Path """$UserInput$""" "#@#\Includes\Variables.inc"][!RefreshGroup FileExplorer]
+Command3=[!WriteKeyValue Variables Favorite2 """$UserInput$""" "#@#\Includes\Variables.inc"][!RefreshGroup FileExplorer]
+Command4=[!WriteKeyValue Variables Favorite2Path """$UserInput$""" "#@#\Includes\Variables.inc"][!RefreshGroup FileExplorer]
+Command5=[!WriteKeyValue Variables Favorite3 """$UserInput$""" "#@#\Includes\Variables.inc"][!RefreshGroup FileExplorer]
+Command6=[!WriteKeyValue Variables Favorite3Path """$UserInput$""" "#@#\Includes\Variables.inc"][!RefreshGroup FileExplorer]
+Command7=[!WriteKeyValue Variables Favorite4 """$UserInput$""" "#@#\Includes\Variables.inc"][!RefreshGroup FileExplorer]
+Command8=[!WriteKeyValue Variables Favorite4Path """$UserInput$""" "#@#\Includes\Variables.inc"][!RefreshGroup FileExplorer]
+Command9=[!WriteKeyValue Variables Favorite5 """$UserInput$""" "#@#\Includes\Variables.inc"][!RefreshGroup FileExplorer]
+Command10=[!WriteKeyValue Variables Favorite5Path """$UserInput$""" "#@#\Includes\Variables.inc"][!RefreshGroup FileExplorer]
+Command11=[!WriteKeyValue Variables Favorite6 """$UserInput$""" "#@#\Includes\Variables.inc"][!RefreshGroup FileExplorer]
+Command12=[!WriteKeyValue Variables Favorite6Path """$UserInput$""" "#@#\Includes\Variables.inc"][!RefreshGroup FileExplorer]
+Command13=[!WriteKeyValue Variables Favorite7 """$UserInput$""" "#@#\Includes\Variables.inc"][!RefreshGroup FileExplorer]
+Command14=[!WriteKeyValue Variables Favorite7Path """$UserInput$""" "#@#\Includes\Variables.inc"][!RefreshGroup FileExplorer]
+Command15=[!WriteKeyValue Variables Favorite8 """$UserInput$""" "#@#\Includes\Variables.inc"][!RefreshGroup FileExplorer]
+Command16=[!WriteKeyValue Variables Favorite8Path """$UserInput$""" "#@#\Includes\Variables.inc"][!RefreshGroup FileExplorer]
+
+;-----------------------------
+
+[ColumnBorderLeft]
+Meter=Image
+MeterStyle=ColumnBorder
+X=0
+
+[ColumnBorderRight]
+Meter=Image
+MeterStyle=ColumnBorder
+X=150
+
+[RowBorderTop]
+Meter=Image
+MeterStyle=RowBorder
+Y=0
+
+[RowBorderBottom]
+Meter=Image
+MeterStyle=RowBorder
+Y=([Favorite8PathString:Y] + [Favorite8PathString:H])
+
+;-----------------------------
+
+[ColorsString]
+Meter=String
+MeterStyle=TextStyle
+X=10
+Y=5
+FontSize=15
+Text="Colors"
+LeftMouseUpAction=[!ToggleMeterGroup Color][!HideMeterGroup Font][!HideMeterGroup Launch][!HideMeterGroup Favorite]
+
+[FontColorString]
+Meter=String
+MeterStyle=TextStyle
+Text="Font#CRLF#Color"
+Hidden=1
+Group=Color
+
+[FontColorSquare]
+Meter=Image
+Meterstyle=ColorSquare
+SolidColor=#FontColor#
+LeftMouseUpAction=["#@#\Apps\RainRGB\RainRGB4.exe" "VarName=FontColor" "FileName=#@#\Includes\Variables.inc"]
+RightMouseUpAction=[!WriteKeyValue Variables FontColor "255,255,255" "#@#\Includes\Variables.inc"][!RefreshGroup FileExplorer]
+Hidden=1
+Group=Color
+
+[FontOutlineString]
+Meter=String
+MeterStyle=TextStyle
+Text="Font Outline#CRLF#Color"
+Hidden=1
+Group=Color
+
+[FontOutlineSquare]
+Meter=Image
+Meterstyle=ColorSquare
+SolidColor=#FontOutline#
+LeftMouseUpAction=["#@#\Apps\RainRGB\RainRGB4.exe" "VarName=FontOutline" "FileName=#@#\Includes\Variables.inc"]
+RightMouseUpAction=[!WriteKeyValue Variables FontOutline "0,0,0" "#@#\Includes\Variables.inc"][!RefreshGroup FileExplorer]
+Hidden=1
+Group=Color
+
+[HighlightColorString]
+Meter=String
+MeterStyle=TextStyle
+Text="Highlight#CRLF#Color"
+Hidden=1
+Group=Color
+
+[HighlightColorSquare]
+Meter=Image
+Meterstyle=ColorSquare
+SolidColor=#HighlightColor#
+LeftMouseUpAction=["#@#\Apps\RainRGB\RainRGB4.exe" "VarName=HighlightColor" "FileName=#@#\Includes\Variables.inc"]
+RightMouseUpAction=[!WriteKeyValue Variables HighlightColor "250,250,250" "#@#\Includes\Variables.inc"][!RefreshGroup FileExplorer]
+Hidden=1
+Group=Color
+
+[BackgroundColorString]
+Meter=String
+MeterStyle=TextStyle
+Text="Background#CRLF#Color"
+Hidden=1
+Group=Color
+
+[BackgroundColorSquare]
+Meter=Image
+Meterstyle=ColorSquare
+SolidColor=#BackgroundColor#
+LeftMouseUpAction=["#@#\Apps\RainRGB\RainRGB4.exe" "VarName=BackgroundColor" "FileName=#@#\Includes\Variables.inc"]
+RightMouseUpAction=[!WriteKeyValue Variables BackgroundColor "100,100,100" "#@#\Includes\Variables.inc"][!RefreshGroup FileExplorer]
+Hidden=1
+Group=Color
+
+[MenuColorString]
+Meter=String
+MeterStyle=TextStyle
+Text="Menu#CRLF#Color"
+Hidden=1
+Group=Color
+
+[MenuColorSquare]
+Meter=Image
+Meterstyle=ColorSquare
+SolidColor=#MenuColor#
+LeftMouseUpAction=["#@#\Apps\RainRGB\RainRGB4.exe" "VarName=MenuColor" "FileName=#@#\Includes\Variables.inc"]
+RightMouseUpAction=[!WriteKeyValue Variables MenuColor "100,100,100" "#@#\Includes\Variables.inc"][!RefreshGroup FileExplorer]
+Hidden=1
+Group=Color
+
+[BorderColorString]
+Meter=String
+MeterStyle=TextStyle
+Text="Border#CRLF#Color"
+Hidden=1
+Group=Color
+
+[BorderColorSquare]
+Meter=Image
+Meterstyle=ColorSquare
+SolidColor=#BorderColor#
+LeftMouseUpAction=["#@#\Apps\RainRGB\RainRGB4.exe" "VarName=BorderColor" "FileName=#@#\Includes\Variables.inc"]
+RightMouseUpAction=[!WriteKeyValue Variables BorderColor "150,150,150,255" "#@#\Includes\Variables.inc"][!RefreshGroup FileExplorer]
+Hidden=1
+Group=Color
+
+[BackgroundTransparencyString]
+Meter=String
+MeterStyle=TextStyle
+SolidColor=0,0,0,1
+Text="Background#CRLF#Transparency"
+ToolTipText="Enter a value between 0 and 255 for the background transparency."
+ToolTipWidth=200
+LeftMouseUpAction=[!CommandMeasure "MeasureBackgroundTransparencyEntry" "ExecuteBatch 1"]
+Hidden=1
+Group=Color
+
+[FontString]
+Meter=String
+MeterStyle=TextStyle
+X=10
+FontSize=15
+Text="Font"
+LeftMouseUpAction=[!ToggleMeterGroup Font][!HideMeterGroup Color][!HideMeterGroup Launch][!HideMeterGroup Favorite]
+
+[FontSizeString]
+Meter=String
+MeterStyle=TextStyle
+SolidColor=0,0,0,1
+Text="Font Size"
+ToolTipText="Enter the value for the size of the font."
+ToolTipWidth=200
+LeftMouseUpAction=[!CommandMeasure "MeasureFontSizeEntry" "ExecuteBatch 1"]
+Hidden=1
+Group=Font
+
+[FontFaceString]
+Meter=String
+MeterStyle=TextStyle
+SolidColor=0,0,0,1
+Text="Font Face"
+ToolTipText="Enter the name of the font family you'd like to use."
+ToolTipWidth=200
+LeftMouseUpAction=[!CommandMeasure "MeasureFontFaceEntry" "ExecuteBatch 1"]
+Hidden=1
+Group=Font
+
+[LaunchString]
+Meter=String
+MeterStyle=TextStyle
+X=10
+FontSize=15
+Text="Launch"
+LeftMouseUpAction=[!ToggleMeterGroup Launch][!HideMeterGroup Color][!HideMeterGroup Font][!HideMeterGroup Favorite]
+
+[LaunchFolderString]
+Meter=String
+MeterStyle=TextStyle
+SolidColor=0,0,0,1
+Text="Launch Folder"
+LeftMouseUpAction=["#@#\Apps\RainFile\RainFile.exe" "Folder" "Variables" "LaunchFolder" "#@#\Includes\Variables.inc" "#@#Launch"]
+Hidden=1
+Group=Launch
+
+[LaunchSizeString]
+Meter=String
+MeterStyle=TextStyle
+SolidColor=0,0,0,1
+Text="Launch Size"
+ToolTipText="Enter the value for the size of the launcher."
+ToolTipWidth=200
+LeftMouseUpAction=[!CommandMeasure "MeasureLaunchSizeEntry" "ExecuteBatch 1"]
+Hidden=1
+Group=Launch
+
+[LaunchCountString]
+Meter=String
+MeterStyle=TextStyle
+SolidColor=0,0,0,1
+Text="Launch Count"
+ToolTipText="Enter the number of icons you'd like, 1-5."
+ToolTipWidth=200
+LeftMouseUpAction=[!CommandMeasure "MeasureLaunchCountEntry" "ExecuteBatch 1"]
+Hidden=1
+Group=Launch
+
+[FavoriteString]
+Meter=String
+MeterStyle=TextStyle
+X=10
+FontSize=15
+Text="Favorite"
+LeftMouseUpAction=[!ToggleMeterGroup Favorite][!HideMeterGroup Color][!HideMeterGroup Font][!HideMeterGroup Launch]
+
+[Favorite1String]
+Meter=String
+MeterStyle=TextStyle
+Y=10R
+SolidColor=0,0,0,1
+Text="Favorite 1"
+ToolTipTitle=#Favorite1#
+ToolTipText="Enter the name of the first favorite"
+ToolTipWidth=200
+LeftMouseUpAction=[!CommandMeasure "MeasureFavoriteEntry" "ExecuteBatch 1"]
+Hidden=1
+Group=Favorite
+
+[Favorite1PathString]
+Meter=String
+MeterStyle=TextStyle
+SolidColor=0,0,0,1
+Text="Favorite 1 Path"
+ToolTipTitle=#Favorite1Path#
+ToolTipText="Enter the path you'd like the first favorite to take you."
+ToolTipWidth=200
+LeftMouseUpAction=[!CommandMeasure "MeasureFavoriteEntry" "ExecuteBatch 2"]
+Hidden=1
+Group=Favorite
+
+[Favorite2String]
+Meter=String
+MeterStyle=TextStyle
+SolidColor=0,0,0,1
+Text="Favorite 2"
+ToolTipTitle=#Favorite2#
+ToolTipText="Enter the name of the second favorite"
+ToolTipWidth=200
+LeftMouseUpAction=[!CommandMeasure "MeasureFavoriteEntry" "ExecuteBatch 3"]
+Hidden=1
+Group=Favorite
+
+[Favorite2PathString]
+Meter=String
+MeterStyle=TextStyle
+SolidColor=0,0,0,1
+Text="Favorite 2 Path"
+ToolTipTitle=#Favorite2Path#
+ToolTipText="Enter the path you'd like the second favorite to take you."
+ToolTipWidth=200
+LeftMouseUpAction=[!CommandMeasure "MeasureFavoriteEntry" "ExecuteBatch 4"]
+Hidden=1
+Group=Favorite
+
+[Favorite3String]
+Meter=String
+MeterStyle=TextStyle
+SolidColor=0,0,0,1
+Text="Favorite 3"
+ToolTipTitle=#Favorite3#
+ToolTipText="Enter the name of the third favorite"
+ToolTipWidth=200
+LeftMouseUpAction=[!CommandMeasure "MeasureFavoriteEntry" "ExecuteBatch 5"]
+Hidden=1
+Group=Favorite
+
+[Favorite3PathString]
+Meter=String
+MeterStyle=TextStyle
+SolidColor=0,0,0,1
+Text="Favorite 3 Path"
+ToolTipTitle=#Favorite3Path#
+ToolTipText="Enter the path you'd like the third favorite to take you."
+ToolTipWidth=200
+LeftMouseUpAction=[!CommandMeasure "MeasureFavoriteEntry" "ExecuteBatch 6"]
+Hidden=1
+Group=Favorite
+
+[Favorite4String]
+Meter=String
+MeterStyle=TextStyle
+SolidColor=0,0,0,1
+Text="Favorite 4"
+ToolTipTitle=#Favorite4#
+ToolTipText="Enter the name of the fourth favorite"
+ToolTipWidth=200
+LeftMouseUpAction=[!CommandMeasure "MeasureFavoriteEntry" "ExecuteBatch 7"]
+Hidden=1
+Group=Favorite
+
+[Favorite4PathString]
+Meter=String
+MeterStyle=TextStyle
+SolidColor=0,0,0,1
+Text="Favorite 4 Path"
+ToolTipTitle=#Favorite4Path#
+ToolTipText="Enter the path you'd like the fourth favorite to take you."
+ToolTipWidth=200
+LeftMouseUpAction=[!CommandMeasure "MeasureFavoriteEntry" "ExecuteBatch 8"]
+Hidden=1
+Group=Favorite
+
+[Favorite5String]
+Meter=String
+MeterStyle=TextStyle
+SolidColor=0,0,0,1
+Text="Favorite 5"
+ToolTipTitle=#Favorite5#
+ToolTipText="Enter the name of the fifth favorite"
+ToolTipWidth=200
+LeftMouseUpAction=[!CommandMeasure "MeasureFavoriteEntry" "ExecuteBatch 9"]
+Hidden=1
+Group=Favorite
+
+[Favorite5PathString]
+Meter=String
+MeterStyle=TextStyle
+SolidColor=0,0,0,1
+Text="Favorite 5 Path"
+ToolTipTitle=#Favorite5Path#
+ToolTipText="Enter the path you'd like the fifth favorite to take you."
+ToolTipWidth=200
+LeftMouseUpAction=[!CommandMeasure "MeasureFavoriteEntry" "ExecuteBatch 10"]
+Hidden=1
+Group=Favorite
+
+[Favorite6String]
+Meter=String
+MeterStyle=TextStyle
+SolidColor=0,0,0,1
+Text="Favorite 6"
+ToolTipTitle=#Favorite6#
+ToolTipText="Enter the name of the sixth favorite"
+ToolTipWidth=200
+LeftMouseUpAction=[!CommandMeasure "MeasureFavoriteEntry" "ExecuteBatch 11"]
+Hidden=1
+Group=Favorite
+
+[Favorite6PathString]
+Meter=String
+MeterStyle=TextStyle
+SolidColor=0,0,0,1
+Text="Favorite 6 Path"
+ToolTipTitle=#Favorite6Path#
+ToolTipText="Enter the path you'd like the sixth favorite to take you."
+ToolTipWidth=200
+LeftMouseUpAction=[!CommandMeasure "MeasureFavoriteEntry" "ExecuteBatch 12"]
+Hidden=1
+Group=Favorite
+
+[Favorite7String]
+Meter=String
+MeterStyle=TextStyle
+SolidColor=0,0,0,1
+Text="Favorite 7"
+ToolTipTitle=#Favorite7#
+ToolTipText="Enter the name of the seventh favorite"
+ToolTipWidth=200
+LeftMouseUpAction=[!CommandMeasure "MeasureFavoriteEntry" "ExecuteBatch 13"]
+Hidden=1
+Group=Favorite
+
+[Favorite7PathString]
+Meter=String
+MeterStyle=TextStyle
+SolidColor=0,0,0,1
+Text="Favorite 7 Path"
+ToolTipTitle=#Favorite7Path#
+ToolTipText="Enter the path you'd like the seventh favorite to take you."
+ToolTipWidth=200
+LeftMouseUpAction=[!CommandMeasure "MeasureFavoriteEntry" "ExecuteBatch 14"]
+Hidden=1
+Group=Favorite
+
+[Favorite8String]
+Meter=String
+MeterStyle=TextStyle
+SolidColor=0,0,0,1
+Text="Favorite 8"
+ToolTipTitle=#Favorite8#
+ToolTipText="Enter the name of the eighth favorite"
+ToolTipWidth=200
+LeftMouseUpAction=[!CommandMeasure "MeasureFavoriteEntry" "ExecuteBatch 15"]
+Hidden=1
+Group=Favorite
+
+[Favorite8PathString]
+Meter=String
+MeterStyle=TextStyle
+SolidColor=0,0,0,1
+Text="Favorite 8 Path"
+ToolTipTitle=#Favorite8Path#
+ToolTipText="Enter the path you'd like the eighth favorite to take you."
+ToolTipWidth=200
+LeftMouseUpAction=[!CommandMeasure "MeasureFavoriteEntry" "ExecuteBatch 16"]
+Hidden=1
+Group=Favorite
